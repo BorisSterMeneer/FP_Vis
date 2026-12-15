@@ -1,0 +1,41 @@
+<!-- SYNTHETIC TEST FIXTURE, not XSD-validated. NOT FOR OPERATIONAL USE. routeChange/speed and routeChange/level in other units: altitude in FT with MACH, altitude in M with KM_H, a level only, PLAN_TO_ATTAIN, and an unusable speed unit. -->
+<ffice:FficeMessage xmlns:ffice="http://www.fixm.aero/app/ffice/1.1" xmlns:fb="http://www.fixm.aero/base/4.3" xmlns:fx="http://www.fixm.aero/flight/4.3">
+<ffice:flight>
+<fx:flightIdentification><fx:aircraftIdentification>RCH001</fx:aircraftIdentification></fx:flightIdentification>
+<fx:routeTrajectoryGroup>
+<fx:desired>
+<fx:element>
+<fx:elementStartPoint><fb:designatedPoint><fb:designator>TSTAA</fb:designator></fb:designatedPoint></fx:elementStartPoint>
+<fx:point4D><fx:position srsName="urn:ogc:def:crs:EPSG::4326"><fb:pos>52.0 4.5</fb:pos></fx:position></fx:point4D>
+<fx:routeChange>
+<fx:level><fx:level><fb:altitude uom="FT">10000</fb:altitude></fx:level></fx:level>
+<fx:speed><fx:speed uom="MACH">0.78</fx:speed></fx:speed>
+</fx:routeChange>
+</fx:element>
+<fx:element>
+<fx:elementStartPoint><fb:designatedPoint><fb:designator>TSTBB</fb:designator></fb:designatedPoint></fx:elementStartPoint>
+<fx:point4D><fx:position srsName="urn:ogc:def:crs:EPSG::4326"><fb:pos>51.0 4.0</fb:pos></fx:position></fx:point4D>
+<fx:routeChange>
+<fx:level><fx:level><fb:altitude uom="M">9100</fb:altitude></fx:level></fx:level>
+<fx:speed><fx:speed uom="KM_H">750</fx:speed></fx:speed>
+</fx:routeChange>
+</fx:element>
+<fx:element>
+<fx:elementStartPoint><fb:designatedPoint><fb:designator>TSTCC</fb:designator></fb:designatedPoint></fx:elementStartPoint>
+<fx:point4D><fx:position srsName="urn:ogc:def:crs:EPSG::4326"><fb:pos>50.0 4.0</fb:pos></fx:position></fx:point4D>
+<fx:routeChange>
+<fx:level><fx:level><fb:flightLevel uom="FL">350</fb:flightLevel></fx:level></fx:level>
+</fx:routeChange>
+</fx:element>
+<fx:element>
+<fx:elementStartPoint><fb:designatedPoint><fb:designator>TSTDD</fb:designator></fb:designatedPoint></fx:elementStartPoint>
+<fx:point4D><fx:position srsName="urn:ogc:def:crs:EPSG::4326"><fb:pos>49.0 4.0</fb:pos></fx:position></fx:point4D>
+<fx:routeChange>
+<fx:level><fx:activation>PLAN_TO_ATTAIN</fx:activation><fx:level><fb:flightLevel uom="FL">390</fb:flightLevel></fx:level></fx:level>
+<fx:speed><fx:speed uom="FURLONG">3</fx:speed></fx:speed>
+</fx:routeChange>
+</fx:element>
+</fx:desired>
+</fx:routeTrajectoryGroup>
+</ffice:flight>
+</ffice:FficeMessage>

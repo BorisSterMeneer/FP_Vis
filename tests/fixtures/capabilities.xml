@@ -1,0 +1,30 @@
+<!-- SYNTHETIC TEST FIXTURE, not XSD-validated. NOT FOR OPERATIONAL USE. Capabilities mirroring tests/fixtures/eet_and_capabilities.fpl (Item 10 SDFGIRWY/S, Item 18 STS PBN NAV COM DAT SUR SEL), repeated elements, plus survival content that has no counterpart in the model. -->
+<ffice:FficeMessage xmlns:ffice="http://www.fixm.aero/app/ffice/1.1" xmlns:fb="http://www.fixm.aero/base/4.3" xmlns:fx="http://www.fixm.aero/flight/4.3">
+<ffice:flight>
+<fx:flightIdentification><fx:aircraftIdentification>ZZT18</fx:aircraftIdentification></fx:flightIdentification>
+<fx:specialHandling>HOSP</fx:specialHandling>
+<fx:specialHandling>HEAD</fx:specialHandling>
+<fx:aircraft>
+<fx:capabilities>
+<fx:communication>
+<fx:communicationCapabilityCode>Y</fx:communicationCapabilityCode>
+<fx:otherCommunicationCapabilities>TCAS</fx:otherCommunicationCapabilities>
+<fx:otherDatalinkCapabilities>VM</fx:otherDatalinkCapabilities>
+<fx:selectiveCallingCode>ABCD</fx:selectiveCallingCode>
+</fx:communication>
+<fx:navigation>
+<fx:navigationCapabilityCode>W R</fx:navigationCapabilityCode>
+<fx:navigationCapabilityCode>D F G I</fx:navigationCapabilityCode>
+<fx:otherNavigationCapabilities>GPSRNAV</fx:otherNavigationCapabilities>
+<fx:performanceBasedCode>B1 A1</fx:performanceBasedCode>
+</fx:navigation>
+<fx:standardCapabilities>STANDARD</fx:standardCapabilities>
+<fx:surveillance>
+<fx:otherSurveillanceCapabilities>A2</fx:otherSurveillanceCapabilities>
+<fx:surveillanceCapabilityCode>S</fx:surveillanceCapabilityCode>
+</fx:surveillance>
+<fx:survival><fx:lifeJacketType>L</fx:lifeJacketType></fx:survival>
+</fx:capabilities>
+</fx:aircraft>
+</ffice:flight>
+</ffice:FficeMessage>

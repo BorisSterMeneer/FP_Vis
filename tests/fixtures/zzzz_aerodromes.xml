@@ -1,0 +1,32 @@
+<!-- SYNTHETIC TEST FIXTURE, not XSD-validated. NOT FOR OPERATIONAL USE. Aerodromes without locationIndicator (Item 13/16 ZZZZ): departure by name + referencePoint, destination by referenceRelativePoint (bearing/distance from a navaid), alternate by name + referencePoint. -->
+<ffice:FficeMessage xmlns:ffice="http://www.fixm.aero/app/ffice/1.1" xmlns:fb="http://www.fixm.aero/base/4.3" xmlns:fx="http://www.fixm.aero/flight/4.3">
+<ffice:flight>
+<fx:arrival>
+<fx:destinationAerodrome>
+<fb:referenceRelativePoint>
+<fb:bearing uom="DEG" zeroBearingType="MAGNETIC_NORTH">090</fb:bearing>
+<fb:distance uom="NM">60</fb:distance>
+<fb:referencePoint>
+<fb:designator>TSTVR</fb:designator>
+<fb:position><fb:pos>52.0 4.0</fb:pos></fb:position>
+</fb:referencePoint>
+</fb:referenceRelativePoint>
+</fx:destinationAerodrome>
+<fx:destinationAerodromeAlternate>
+<fb:name>TEST ALTERNATE FIELD</fb:name>
+<fb:referencePoint><fb:pos>51.5 5.5</fb:pos></fb:referencePoint>
+</fx:destinationAerodromeAlternate>
+<fx:destinationAerodromeAlternate>
+<fb:locationIndicator>EHAM</fb:locationIndicator>
+</fx:destinationAerodromeAlternate>
+</fx:arrival>
+<fx:departure>
+<fx:departureAerodrome>
+<fb:name>TEST FIELD</fb:name>
+<fb:referencePoint><fb:pos>52.1 4.2</fb:pos></fb:referencePoint>
+</fx:departureAerodrome>
+<fx:estimatedOffBlockTime>2026-12-15T09:00:00Z</fx:estimatedOffBlockTime>
+</fx:departure>
+<fx:flightIdentification><fx:aircraftIdentification>ZZZ001</fx:aircraftIdentification></fx:flightIdentification>
+</ffice:flight>
+</ffice:FficeMessage>

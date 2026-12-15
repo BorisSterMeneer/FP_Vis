@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Flight Plan Viewer</title>
+  <link rel="stylesheet" href="https://cesium.com/downloads/cesiumjs/releases/1.123/Build/Cesium/Widgets/widgets.css">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header>
+    <h1>Flight Plan Viewer</h1>
+    <strong class="operational-warning">NOT FOR OPERATIONAL USE</strong>
+  </header>
+  <div id="testNavdataBanner" class="test-navdata-banner" role="alert"{% if not test_navdata %} hidden{% endif %}>
+    TEST navdata in use - not real data
+  </div>
+  <main>
+    <section class="left">
+      <div class="globe-wrap">
+        <div id="globe"></div>
+        <div class="globe-controls">
+          <label for="exaggeration">Vertical exaggeration <output id="exaggerationValue">5</output>&times;</label>
+          <input type="range" id="exaggeration" min="1" max="20" step="1" value="5">
+          <button type="button" id="flyTo" disabled>Fly to route</button>
+        </div>
+        <div id="globeMessage" class="globe-message" role="status" hidden></div>
+      </div>
+      <div id="profileChart" class="profile-chart"></div>
+    </section>
+    <aside class="side">
+      <div class="slot" id="slotA" data-slot="A">
+        <div class="drop-zone">
+          <p><span class="swatch swatch-a"></span><strong>Flight A</strong> &ndash; drop an FPL2012 or FIXM file here</p>
+          <input type="file" id="fileA" accept=".xml,.fpl,.txt">
+          <button type="button" class="clear" data-slot="A" hidden>Remove</button>
+        </div>
+        <div class="slot-status" id="statusA" role="status"></div>
+      </div>
+      <div class="slot" id="slotB" data-slot="B">
+        <div class="drop-zone">
+          <p><span class="swatch swatch-b"></span><strong>Flight B</strong> &ndash; drop an FPL2012 or FIXM file here</p>
+          <input type="file" id="fileB" accept=".xml,.fpl,.txt">
+          <button type="button" class="clear" data-slot="B" hidden>Remove</button>
+        </div>
+        <div class="slot-status" id="statusB" role="status"></div>
+      </div>
+      <table class="timing" id="timingTable" hidden>
+        <caption>Flight time (h:mm:ss)</caption>
+        <thead><tr><th></th><th>A</th><th>B</th></tr></thead>
+        <tbody></tbody>
+      </table>
+      <section class="details" id="details" hidden>
+        <div class="details-head">
+          <fieldset class="slot-choice" id="slotChoice">
+            <legend>Show flight</legend>
+            <label><input type="radio" name="panelSlot" value="A" checked><span class="swatch swatch-a"></span>A</label>
+            <label><input type="radio" name="panelSlot" value="B"><span class="swatch swatch-b"></span>B</label>
+          </fieldset>
+          <label class="show-empty"><input type="checkbox" id="showEmpty"> Show fields that are not in this file</label>
+        </div>
+        <div role="tablist" aria-label="Flight details" class="tabs">
+          <button type="button" role="tab" id="tabSummary" aria-selected="true" aria-controls="panelSummary">Summary</button>
+          <button type="button" role="tab" id="tabDecoded" aria-selected="false" aria-controls="panelDecoded" tabindex="-1">Decoded fields</button>
+          <button type="button" role="tab" id="tabComparison" aria-selected="false" aria-controls="panelComparison" tabindex="-1">Comparison</button>
+        </div>
+        <div role="tabpanel" id="panelSummary" aria-labelledby="tabSummary" class="tab-panel"></div>
+        <div role="tabpanel" id="panelDecoded" aria-labelledby="tabDecoded" class="tab-panel" hidden></div>
+        <div role="tabpanel" id="panelComparison" aria-labelledby="tabComparison" class="tab-panel" hidden></div>
+      </section>
+      <div class="legend">
+        <strong>Legend</strong>
+        <ul>
+          <li><svg width="42" height="8"><line x1="0" y1="4" x2="42" y2="4" stroke="#333" stroke-width="3"/></svg> solid: read from the file (FIXM)</li>
+          <li><svg width="42" height="8"><line x1="0" y1="4" x2="42" y2="4" stroke="#333" stroke-width="3" stroke-dasharray="8 5"/></svg> dashed: estimated altitude (FPL2012)</li>
+          <li><svg width="42" height="8"><line x1="0" y1="4" x2="42" y2="4" stroke="#888" stroke-width="3" stroke-dasharray="2 4"/></svg> dotted grey: SID/STAR, procedure not resolved</li>
+          <li><span class="dot dot-small"></span> smaller marker: point added by airway expansion</li>
+          <li>no line: unresolved point (gap)</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+  <script src="https://cesium.com/downloads/cesiumjs/releases/1.123/Build/Cesium/Cesium.js"></script>
+  <script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
+  <script src="/static/app.js"></script>
+</body>
+</html>

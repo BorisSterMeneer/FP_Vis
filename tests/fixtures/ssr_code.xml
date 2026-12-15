@@ -1,0 +1,9 @@
+<!-- SYNTHETIC TEST FIXTURE, not XSD-validated. NOT FOR OPERATIONAL USE. enRoute/currentModeACode (Item 7b/c). -->
+<ffice:FficeMessage xmlns:ffice="http://www.fixm.aero/app/ffice/1.1" xmlns:fb="http://www.fixm.aero/base/4.3" xmlns:fx="http://www.fixm.aero/flight/4.3">
+<ffice:flight>
+<fx:enRoute>
+<fx:currentModeACode>1234</fx:currentModeACode>
+</fx:enRoute>
+<fx:flightIdentification><fx:aircraftIdentification>SSR001</fx:aircraftIdentification></fx:flightIdentification>
+</ffice:flight>
+</ffice:FficeMessage>

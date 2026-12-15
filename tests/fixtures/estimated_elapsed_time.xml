@@ -1,0 +1,25 @@
+<!-- SYNTHETIC TEST FIXTURE, not XSD-validated. NOT FOR OPERATIONAL USE. routeInformation/estimatedElapsedTime (Item 18 EET/): region, point, longitude. -->
+<ffice:FficeMessage xmlns:ffice="http://www.fixm.aero/app/ffice/1.1" xmlns:fb="http://www.fixm.aero/base/4.3" xmlns:fx="http://www.fixm.aero/flight/4.3">
+<ffice:flight>
+<fx:flightIdentification><fx:aircraftIdentification>EET001</fx:aircraftIdentification></fx:flightIdentification>
+<fx:routeTrajectoryGroup>
+<fx:desired>
+<fx:routeInformation>
+<fx:estimatedElapsedTime seqNum="0">
+<fx:elapsedTime>P0Y0M0DT0H20M0S</fx:elapsedTime>
+<fx:location><fx:region>EHAA</fx:region></fx:location>
+</fx:estimatedElapsedTime>
+<fx:estimatedElapsedTime seqNum="1">
+<fx:elapsedTime>P0Y0M0DT0H45M0S</fx:elapsedTime>
+<fx:location><fx:point><fb:designatedPoint><fb:designator>TSTBB</fb:designator></fb:designatedPoint></fx:point></fx:location>
+</fx:estimatedElapsedTime>
+<fx:estimatedElapsedTime seqNum="2">
+<fx:elapsedTime>P0Y0M0DT1H5M0S</fx:elapsedTime>
+<fx:location><fx:longitude>-30.0</fx:longitude></fx:location>
+</fx:estimatedElapsedTime>
+<fx:totalEstimatedElapsedTime>P0Y0M0DT2H0M0S</fx:totalEstimatedElapsedTime>
+</fx:routeInformation>
+</fx:desired>
+</fx:routeTrajectoryGroup>
+</ffice:flight>
+</ffice:FficeMessage>

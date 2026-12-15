@@ -1,0 +1,43 @@
+{
+  "_note": "TEST-ONLY airport reference points. EDDM/EDDL taken from FIXM example C-4; others approximate public values. Not for operational use. elev_m = aerodrome elevation.",
+  "points": {
+    "EHAM": {
+      "type": "airport",
+      "lat": 52.308056,
+      "lon": 4.764167,
+      "elev_m": -3.0
+    },
+    "LFPG": {
+      "type": "airport",
+      "lat": 49.009722,
+      "lon": 2.547778,
+      "elev_m": 119.0
+    },
+    "LFPO": {
+      "type": "airport",
+      "lat": 48.723333,
+      "lon": 2.379444,
+      "elev_m": 89.0
+    },
+    "EDDM": {
+      "type": "airport",
+      "lat": 48.35378333,
+      "lon": 11.78608611,
+      "elev_m": 441.0
+    },
+    "EDDL": {
+      "type": "airport",
+      "lat": 51.280925,
+      "lon": 6.75731111,
+      "elev_m": 41.0
+    },
+    "EDDG": {
+      "type": "airport",
+      "lat": 52.134642,
+      "lon": 7.684833,
+      "elev_m": 48.0
+    }
+  },
+  "airways": {},
+  "procedures": {}
+}

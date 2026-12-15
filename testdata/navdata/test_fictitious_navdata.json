@@ -1,0 +1,54 @@
+{
+  "_note": "FICTITIOUS test navdata. All names start with ZZ and do not correspond to real waypoints. Area: North Sea. TEST-ONLY.",
+  "points": {
+    "ZZAAA": [
+      {
+        "type": "fix",
+        "lat": 54.0,
+        "lon": 3.0
+      }
+    ],
+    "ZZBBB": [
+      {
+        "type": "fix",
+        "lat": 54.5,
+        "lon": 3.0
+      }
+    ],
+    "ZZCCC": [
+      {
+        "type": "fix",
+        "lat": 55.0,
+        "lon": 3.0
+      }
+    ],
+    "ZZDDD": [
+      {
+        "type": "fix",
+        "lat": 55.5,
+        "lon": 3.0
+      }
+    ],
+    "ZZDUP": [
+      {
+        "type": "fix",
+        "lat": -33.9,
+        "lon": 151.2
+      },
+      {
+        "type": "fix",
+        "lat": 54.75,
+        "lon": 3.5
+      }
+    ]
+  },
+  "airways": {
+    "Y999": [
+      "ZZAAA",
+      "ZZBBB",
+      "ZZCCC",
+      "ZZDDD"
+    ]
+  },
+  "procedures": {}
+}

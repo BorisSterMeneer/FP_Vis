@@ -1,0 +1,64 @@
+<!-- SYNTHETIC TEST FIXTURE, not XSD-validated. NOT FOR OPERATIONAL USE. FIXM version of testdata/fpl2012/edge/e03_speed_level_change.fpl (N0400F250 ZZAAA DCT ZZBBB/N0420F310 DCT ZZCCC): routeChange/speed and routeChange/level on ZZBBB. Positions are those of testdata/navdata/test_fictitious_navdata.json. -->
+<ffice:FficeMessage xmlns:ffice="http://www.fixm.aero/app/ffice/1.1" xmlns:fb="http://www.fixm.aero/base/4.3" xmlns:fx="http://www.fixm.aero/flight/4.3">
+<ffice:flight>
+<fx:flightIdentification><fx:aircraftIdentification>ZZT03</fx:aircraftIdentification></fx:flightIdentification>
+<fx:flightRulesCategory>I</fx:flightRulesCategory>
+<fx:flightType>G</fx:flightType>
+<fx:departure>
+<fx:departureAerodrome>
+<fb:name>TEST DEPARTURE FIELD</fb:name>
+<fb:referencePoint><fb:pos>53.5 3.0</fb:pos></fb:referencePoint>
+</fx:departureAerodrome>
+<fx:estimatedOffBlockTime>2026-12-15T12:00:00Z</fx:estimatedOffBlockTime>
+</fx:departure>
+<fx:arrival>
+<fx:destinationAerodrome>
+<fb:name>TEST DESTINATION FIELD</fb:name>
+<fb:referencePoint><fb:pos>56.0 3.0</fb:pos></fb:referencePoint>
+</fx:destinationAerodrome>
+</fx:arrival>
+<fx:routeTrajectoryGroup>
+<fx:desired>
+<fx:element>
+<fx:elementStartPoint><fb:aerodromeReferencePoint><fb:locationIndicator>ZZZZ</fb:locationIndicator></fb:aerodromeReferencePoint></fx:elementStartPoint>
+<fx:point4D><fx:position srsName="urn:ogc:def:crs:EPSG::4326"><fb:pos>53.5 3.0</fb:pos></fx:position></fx:point4D>
+<fx:routeDesignatorToNextElement><fx:otherRouteDesignator>DIRECT</fx:otherRouteDesignator></fx:routeDesignatorToNextElement>
+</fx:element>
+<fx:element>
+<fx:elementStartPoint><fb:designatedPoint><fb:designator>ZZAAA</fb:designator></fb:designatedPoint></fx:elementStartPoint>
+<fx:point4D><fx:position srsName="urn:ogc:def:crs:EPSG::4326"><fb:pos>54.0 3.0</fb:pos></fx:position></fx:point4D>
+<fx:routeDesignatorToNextElement><fx:otherRouteDesignator>DIRECT</fx:otherRouteDesignator></fx:routeDesignatorToNextElement>
+</fx:element>
+<fx:element>
+<fx:elementStartPoint><fb:designatedPoint><fb:designator>ZZBBB</fb:designator></fb:designatedPoint></fx:elementStartPoint>
+<fx:point4D><fx:position srsName="urn:ogc:def:crs:EPSG::4326"><fb:pos>54.5 3.0</fb:pos></fx:position></fx:point4D>
+<fx:routeChange>
+<fx:level>
+<fx:activation>PLAN_TO_COMMENCE</fx:activation>
+<fx:level><fb:flightLevel uom="FL">310</fb:flightLevel></fx:level>
+</fx:level>
+<fx:speed>
+<fx:activation>PLAN_TO_COMMENCE</fx:activation>
+<fx:speed uom="KT">420.0</fx:speed>
+</fx:speed>
+</fx:routeChange>
+<fx:routeDesignatorToNextElement><fx:otherRouteDesignator>DIRECT</fx:otherRouteDesignator></fx:routeDesignatorToNextElement>
+</fx:element>
+<fx:element>
+<fx:elementStartPoint><fb:designatedPoint><fb:designator>ZZCCC</fb:designator></fb:designatedPoint></fx:elementStartPoint>
+<fx:point4D><fx:position srsName="urn:ogc:def:crs:EPSG::4326"><fb:pos>55.0 3.0</fb:pos></fx:position></fx:point4D>
+<fx:routeDesignatorToNextElement><fx:otherRouteDesignator>DIRECT</fx:otherRouteDesignator></fx:routeDesignatorToNextElement>
+</fx:element>
+<fx:element>
+<fx:elementStartPoint><fb:aerodromeReferencePoint><fb:locationIndicator>ZZZZ</fb:locationIndicator></fb:aerodromeReferencePoint></fx:elementStartPoint>
+<fx:point4D><fx:position srsName="urn:ogc:def:crs:EPSG::4326"><fb:pos>56.0 3.0</fb:pos></fx:position></fx:point4D>
+</fx:element>
+<fx:routeInformation>
+<fx:cruisingLevel><fb:flightLevel uom="FL">250</fb:flightLevel></fx:cruisingLevel>
+<fx:cruisingSpeed uom="KT">400.0</fx:cruisingSpeed>
+<fx:totalEstimatedElapsedTime>P0Y0M0DT1H30M0S</fx:totalEstimatedElapsedTime>
+</fx:routeInformation>
+</fx:desired>
+</fx:routeTrajectoryGroup>
+</ffice:flight>
+</ffice:FficeMessage>

@@ -1,0 +1,31 @@
+<!-- SYNTHETIC TEST FIXTURE, not XSD-validated. NOT FOR OPERATIONAL USE. flightRulesChange on the middle element (IFR -> VFR). -->
+<ffice:FficeMessage xmlns:ffice="http://www.fixm.aero/app/ffice/1.1" xmlns:fb="http://www.fixm.aero/base/4.3" xmlns:fx="http://www.fixm.aero/flight/4.3">
+<ffice:flight>
+<fx:flightIdentification><fx:aircraftIdentification>RUL001</fx:aircraftIdentification></fx:flightIdentification>
+<fx:routeTrajectoryGroup>
+<fx:desired>
+<fx:element>
+<fx:elementStartPoint><fb:designatedPoint><fb:designator>TSTAA</fb:designator></fb:designatedPoint></fx:elementStartPoint>
+<fx:point4D>
+<fx:position srsName="urn:ogc:def:crs:EPSG::4326"><fb:pos>52.0 4.5</fb:pos></fx:position>
+</fx:point4D>
+<fx:routeDesignatorToNextElement><fx:otherRouteDesignator>DIRECT</fx:otherRouteDesignator></fx:routeDesignatorToNextElement>
+</fx:element>
+<fx:element>
+<fx:elementStartPoint><fb:designatedPoint><fb:designator>TSTBB</fb:designator></fb:designatedPoint></fx:elementStartPoint>
+<fx:flightRulesChange>VFR</fx:flightRulesChange>
+<fx:point4D>
+<fx:position srsName="urn:ogc:def:crs:EPSG::4326"><fb:pos>51.0 4.0</fb:pos></fx:position>
+</fx:point4D>
+<fx:routeDesignatorToNextElement><fx:otherRouteDesignator>DIRECT</fx:otherRouteDesignator></fx:routeDesignatorToNextElement>
+</fx:element>
+<fx:element>
+<fx:elementStartPoint><fb:designatedPoint><fb:designator>TSTCC</fb:designator></fb:designatedPoint></fx:elementStartPoint>
+<fx:point4D>
+<fx:position srsName="urn:ogc:def:crs:EPSG::4326"><fb:pos>50.0 3.0</fb:pos></fx:position>
+</fx:point4D>
+</fx:element>
+</fx:desired>
+</fx:routeTrajectoryGroup>
+</ffice:flight>
+</ffice:FficeMessage>

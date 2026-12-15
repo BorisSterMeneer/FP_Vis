@@ -1,0 +1,28 @@
+<!-- SYNTHETIC TEST FIXTURE, not XSD-validated. NOT FOR OPERATIONAL USE. routeText AND elements: the elements win, the text is only stored. -->
+<ffice:FficeMessage xmlns:ffice="http://www.fixm.aero/app/ffice/1.1" xmlns:fb="http://www.fixm.aero/base/4.3" xmlns:fx="http://www.fixm.aero/flight/4.3">
+<ffice:flight>
+<fx:flightIdentification><fx:aircraftIdentification>TXT002</fx:aircraftIdentification></fx:flightIdentification>
+<fx:routeTrajectoryGroup>
+<fx:desired>
+<fx:element>
+<fx:elementStartPoint><fb:designatedPoint><fb:designator>TSTAA</fb:designator></fb:designatedPoint></fx:elementStartPoint>
+<fx:point4D>
+<fx:level><fb:flightLevel uom="FL">300</fb:flightLevel></fx:level>
+<fx:position srsName="urn:ogc:def:crs:EPSG::4326"><fb:pos>52.0 4.5</fb:pos></fx:position>
+</fx:point4D>
+<fx:routeDesignatorToNextElement><fx:otherRouteDesignator>DIRECT</fx:otherRouteDesignator></fx:routeDesignatorToNextElement>
+</fx:element>
+<fx:element>
+<fx:elementStartPoint><fb:designatedPoint><fb:designator>TSTBB</fb:designator></fb:designatedPoint></fx:elementStartPoint>
+<fx:point4D>
+<fx:level><fb:flightLevel uom="FL">300</fb:flightLevel></fx:level>
+<fx:position srsName="urn:ogc:def:crs:EPSG::4326"><fb:pos>51.0 4.0</fb:pos></fx:position>
+</fx:point4D>
+</fx:element>
+<fx:routeInformation>
+<fx:routeText>TSTAA DCT TSTBB DCT TSTCC</fx:routeText>
+</fx:routeInformation>
+</fx:desired>
+</fx:routeTrajectoryGroup>
+</ffice:flight>
+</ffice:FficeMessage>

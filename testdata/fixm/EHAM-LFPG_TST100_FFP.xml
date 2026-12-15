@@ -1,0 +1,230 @@
+<!-- SYNTHETIC TEST FILE derived from the structure of FIXM CCB example C-4 (Copyright (c) 2024 Members of the FIXM CCB, BSD licence). NOT FOR OPERATIONAL USE. Trajectory, times and profile are synthetic. NOT YET XSD-VALIDATED: validate against FFICE-Msg-1.1.0 FiledFlightPlan.xsd. -->
+<ffice:FficeMessage xmlns:ffice="http://www.fixm.aero/app/ffice/1.1" xmlns:fb="http://www.fixm.aero/base/4.3" xmlns:fx="http://www.fixm.aero/flight/4.3" xmlns:xs="http://www.w3.org/2001/XMLSchema-instance" xs:schemaLocation="http://www.fixm.aero/app/ffice/1.1 https://fixm.aero/releases/FFICE-Msg-1.1.0/schemas/applications/fficemessage/fficetemplates/filedflightplan/FiledFlightPlan.xsd" xs:type="ffice:FficeFFP_FficeMessageType">
+<ffice:flight>
+<fx:aircraft>
+<fx:aircraftAddress>000000</fx:aircraftAddress>
+<fx:aircraftApproachCategory>C</fx:aircraftApproachCategory>
+<fx:aircraftType>
+<fx:aircraftCount>1</fx:aircraftCount>
+<fx:icaoAircraftTypeDesignator>A320</fx:icaoAircraftTypeDesignator>
+</fx:aircraftType>
+<fx:capabilities>
+<fx:communication>
+<fx:communicationCapabilityCode>Y</fx:communicationCapabilityCode>
+</fx:communication>
+<fx:navigation>
+<fx:navigationCapabilityCode>D F G I R W</fx:navigationCapabilityCode>
+<fx:performanceBasedCode>A1 B1 D1 O1 S1</fx:performanceBasedCode>
+</fx:navigation>
+<fx:standardCapabilities>STANDARD</fx:standardCapabilities>
+<fx:surveillance>
+<fx:surveillanceCapabilityCode>S</fx:surveillanceCapabilityCode>
+</fx:surveillance>
+</fx:capabilities>
+<fx:registration>PHTST</fx:registration>
+<fx:wakeTurbulence>M</fx:wakeTurbulence>
+</fx:aircraft>
+<fx:arrival>
+<fx:destinationAerodrome>
+<fb:locationIndicator>LFPG</fb:locationIndicator>
+</fx:destinationAerodrome>
+<fx:destinationAerodromeAlternate>
+<fb:locationIndicator>LFPO</fb:locationIndicator>
+</fx:destinationAerodromeAlternate>
+</fx:arrival>
+<fx:departure>
+<fx:departureAerodrome>
+<fb:locationIndicator>EHAM</fb:locationIndicator>
+</fx:departureAerodrome>
+<fx:estimatedOffBlockTime>2026-12-15T09:00:00Z</fx:estimatedOffBlockTime>
+</fx:departure>
+<fx:enRoute/>
+<fx:flightIdentification>
+<fx:aircraftIdentification>TST100</fx:aircraftIdentification>
+<fx:gufi creationTime="2024-05-31T00:34:06Z" namespaceDomain="OPERATING_AGENCY_DESIGNATOR" namespaceIdentifier="TST" codeSpace="urn:uuid">00000000-0000-4000-8000-000000000100</fx:gufi>
+<fx:iataFlightDesignator>
+<fx:flightNumber>100</fx:flightNumber>
+<fx:iataOperatorCode>TS</fx:iataOperatorCode>
+</fx:iataFlightDesignator>
+</fx:flightIdentification>
+<fx:flightPlanOriginator>
+<fb:contact>
+<fb:onlineContact>
+<fb:linkage>ABCDEFGH</fb:linkage>
+<fb:network>
+<fb:type>AFTN</fb:type>
+</fb:network>
+</fb:onlineContact>
+</fb:contact>
+<fb:name>UFO</fb:name>
+</fx:flightPlanOriginator>
+<fx:flightRulesCategory>I</fx:flightRulesCategory>
+<fx:flightType>S</fx:flightType>
+<fx:operator>
+<fb:designatorIcao>TST</fb:designatorIcao>
+</fx:operator>
+<fx:remarks>TEST ONLY SYNTHETIC FLIGHT</fx:remarks>
+<fx:routeTrajectoryGroup>
+<fx:desired>
+<fx:element>
+<fx:alongRouteDistance uom="M">0.0</fx:alongRouteDistance>
+<fx:elementStartPoint>
+<fb:aerodromeReferencePoint>
+<fb:locationIndicator>EHAM</fb:locationIndicator>
+</fb:aerodromeReferencePoint>
+</fx:elementStartPoint>
+<fx:point4D>
+<fx:level>
+<fb:altitude uom="M">-3.0</fb:altitude>
+</fx:level>
+<fx:pointProperty>
+<fx:propertyType>AIRPORT_REFERENCE_LOCATION</fx:propertyType>
+</fx:pointProperty>
+<fx:position srsName="urn:ogc:def:crs:EPSG::4326">
+<fb:pos>52.308056 4.764167</fb:pos>
+</fx:position>
+<fx:time>
+<fx:absoluteTime>2026-12-15T09:10:00Z</fx:absoluteTime></fx:time>
+</fx:point4D>
+<fx:routeDesignatorToNextElement>
+<fx:otherRouteDesignator>DIRECT</fx:otherRouteDesignator></fx:routeDesignatorToNextElement>
+</fx:element>
+<fx:element>
+<fx:alongRouteDistance uom="M">38706.0</fx:alongRouteDistance>
+<fx:point4D>
+<fx:level>
+<fb:altitude uom="M">2545.1</fb:altitude>
+</fx:level>
+<fx:position srsName="urn:ogc:def:crs:EPSG::4326">
+<fb:pos>52.0 4.5</fb:pos>
+</fx:position>
+<fx:time>
+<fx:relativeTimeFromInitialPredictionPoint>P0Y0M0DT0H5M1S</fx:relativeTimeFromInitialPredictionPoint></fx:time>
+</fx:point4D>
+<fx:routeDesignatorToNextElement>
+<fx:otherRouteDesignator>DIRECT</fx:otherRouteDesignator></fx:routeDesignatorToNextElement>
+</fx:element>
+<fx:element>
+<fx:alongRouteDistance uom="M">138946.0</fx:alongRouteDistance>
+<fx:point4D>
+<fx:level>
+<fb:altitude uom="M">9144.0</fb:altitude>
+</fx:level>
+<fx:pointProperty>
+<fx:propertyType>TOP_OF_CLIMB</fx:propertyType>
+</fx:pointProperty>
+<fx:position srsName="urn:ogc:def:crs:EPSG::4326">
+<fb:pos>51.13924880607211 4.0696244030360536</fb:pos>
+</fx:position>
+<fx:time>
+<fx:relativeTimeFromInitialPredictionPoint>P0Y0M0DT0H13M15S</fx:relativeTimeFromInitialPredictionPoint></fx:time>
+</fx:point4D>
+<fx:routeDesignatorToNextElement>
+<fx:otherRouteDesignator>DIRECT</fx:otherRouteDesignator></fx:routeDesignatorToNextElement>
+</fx:element>
+<fx:element>
+<fx:alongRouteDistance uom="M">155162.0</fx:alongRouteDistance>
+<fx:point4D>
+<fx:level>
+<fb:altitude uom="M">9144.0</fb:altitude>
+</fx:level>
+<fx:position srsName="urn:ogc:def:crs:EPSG::4326">
+<fb:pos>51.0 4.0</fb:pos>
+</fx:position>
+<fx:time>
+<fx:relativeTimeFromInitialPredictionPoint>P0Y0M0DT0H14M30S</fx:relativeTimeFromInitialPredictionPoint></fx:time>
+</fx:point4D>
+<fx:routeDesignatorToNextElement>
+<fx:otherRouteDesignator>DIRECT</fx:otherRouteDesignator></fx:routeDesignatorToNextElement>
+</fx:element>
+<fx:element>
+<fx:alongRouteDistance uom="M">220953.0</fx:alongRouteDistance>
+<fx:point4D>
+<fx:level>
+<fb:altitude uom="M">9144.0</fb:altitude>
+</fx:level>
+<fx:position srsName="urn:ogc:def:crs:EPSG::4326">
+<fb:pos>50.5 3.5</fb:pos>
+</fx:position>
+<fx:time>
+<fx:relativeTimeFromInitialPredictionPoint>P0Y0M0DT0H19M34S</fx:relativeTimeFromInitialPredictionPoint></fx:time>
+</fx:point4D>
+<fx:routeDesignatorToNextElement>
+<fx:otherRouteDesignator>DIRECT</fx:otherRouteDesignator></fx:routeDesignatorToNextElement>
+</fx:element>
+<fx:element>
+<fx:alongRouteDistance uom="M">227789.0</fx:alongRouteDistance>
+<fx:point4D>
+<fx:level>
+<fb:altitude uom="M">9144.0</fb:altitude>
+</fx:level>
+<fx:pointProperty>
+<fx:propertyType>TOP_OF_DESCENT</fx:propertyType>
+</fx:pointProperty>
+<fx:position srsName="urn:ogc:def:crs:EPSG::4326">
+<fb:pos>50.443466538838 3.4623110258920025</fb:pos>
+</fx:position>
+<fx:time>
+<fx:relativeTimeFromInitialPredictionPoint>P0Y0M0DT0H20M6S</fx:relativeTimeFromInitialPredictionPoint></fx:time>
+</fx:point4D>
+<fx:routeDesignatorToNextElement>
+<fx:otherRouteDesignator>DIRECT</fx:otherRouteDesignator></fx:routeDesignatorToNextElement>
+</fx:element>
+<fx:element>
+<fx:alongRouteDistance uom="M">311646.0</fx:alongRouteDistance>
+<fx:point4D>
+<fx:level>
+<fb:altitude uom="M">4755.2</fb:altitude>
+</fx:level>
+<fx:position srsName="urn:ogc:def:crs:EPSG::4326">
+<fb:pos>49.75 3.0</fb:pos>
+</fx:position>
+<fx:time>
+<fx:relativeTimeFromInitialPredictionPoint>P0Y0M0DT0H26M34S</fx:relativeTimeFromInitialPredictionPoint></fx:time>
+</fx:point4D>
+<fx:routeDesignatorToNextElement>
+<fx:otherRouteDesignator>DIRECT</fx:otherRouteDesignator></fx:routeDesignatorToNextElement>
+</fx:element>
+<fx:element>
+<fx:alongRouteDistance uom="M">400232.0</fx:alongRouteDistance>
+<fx:elementStartPoint>
+<fb:aerodromeReferencePoint>
+<fb:locationIndicator>LFPG</fb:locationIndicator>
+</fb:aerodromeReferencePoint>
+</fx:elementStartPoint>
+<fx:point4D>
+<fx:level>
+<fb:altitude uom="M">119.0</fb:altitude>
+</fx:level>
+<fx:pointProperty>
+<fx:propertyType>AIRPORT_REFERENCE_LOCATION</fx:propertyType>
+</fx:pointProperty>
+<fx:position srsName="urn:ogc:def:crs:EPSG::4326">
+<fb:pos>49.009722 2.547778</fb:pos>
+</fx:position>
+<fx:time>
+<fx:relativeTimeFromInitialPredictionPoint>P0Y0M0DT0H36M19S</fx:relativeTimeFromInitialPredictionPoint></fx:time>
+</fx:point4D>
+</fx:element>
+<fx:routeInformation>
+<fx:cruisingLevel>
+<fb:flightLevel uom="FL">300</fb:flightLevel>
+</fx:cruisingLevel>
+<fx:cruisingSpeed uom="KT">420.0</fx:cruisingSpeed>
+<fx:totalEstimatedElapsedTime>P0Y0M0DT0H36M0S</fx:totalEstimatedElapsedTime>
+</fx:routeInformation>
+<fx:takeoffMass uom="KG">65000.0</fx:takeoffMass>
+</fx:desired>
+</fx:routeTrajectoryGroup>
+</ffice:flight>
+<ffice:operatorFlightPlanVersion>1</ffice:operatorFlightPlanVersion>
+<ffice:relevantAtmServiceProvider>
+<ffice:provider>
+<fb:identifier>NOT APPLICABLE</fb:identifier>
+<fb:identifierDomain>FF-ICE</fb:identifierDomain>
+</ffice:provider>
+<ffice:providerType>FFICE_PARTICIPANT</ffice:providerType>
+</ffice:relevantAtmServiceProvider>
+<ffice:type>FILED_FLIGHT_PLAN</ffice:type>
+<ffice:uniqueMessageIdentifier codeSpace="urn:uuid">00000000-0000-4000-8000-0000000001aa</ffice:uniqueMessageIdentifier>
+</ffice:FficeMessage>

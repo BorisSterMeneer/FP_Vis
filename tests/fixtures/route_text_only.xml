@@ -1,0 +1,23 @@
+<!-- SYNTHETIC TEST FIXTURE, not XSD-validated. NOT FOR OPERATIONAL USE. Route only as routeText (Item 15c), no element list. -->
+<ffice:FficeMessage xmlns:ffice="http://www.fixm.aero/app/ffice/1.1" xmlns:fb="http://www.fixm.aero/base/4.3" xmlns:fx="http://www.fixm.aero/flight/4.3">
+<ffice:flight>
+<fx:arrival>
+<fx:destinationAerodrome><fb:locationIndicator>EDDL</fb:locationIndicator></fx:destinationAerodrome>
+</fx:arrival>
+<fx:departure>
+<fx:departureAerodrome><fb:locationIndicator>EDDM</fb:locationIndicator></fx:departureAerodrome>
+<fx:estimatedOffBlockTime>2024-06-20T00:00:00Z</fx:estimatedOffBlockTime>
+</fx:departure>
+<fx:flightIdentification><fx:aircraftIdentification>TXT001</fx:aircraftIdentification></fx:flightIdentification>
+<fx:routeTrajectoryGroup>
+<fx:desired>
+<fx:routeInformation>
+<fx:cruisingLevel><fb:flightLevel uom="FL">320</fb:flightLevel></fx:cruisingLevel>
+<fx:cruisingSpeed uom="KT">395.0</fx:cruisingSpeed>
+<fx:routeText>GIVMI1N GIVMI Y101 INBED DCT REKDI DCT LOHRE Z850 ADEMI T854 DOMUX DOMUX2G</fx:routeText>
+<fx:totalEstimatedElapsedTime>P0Y0M0DT0H53M0S</fx:totalEstimatedElapsedTime>
+</fx:routeInformation>
+</fx:desired>
+</fx:routeTrajectoryGroup>
+</ffice:flight>
+</ffice:FficeMessage>

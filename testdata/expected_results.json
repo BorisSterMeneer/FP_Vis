@@ -1,0 +1,335 @@
+{
+  "e01_airway_forward": {
+    "resolved": [
+      "ZZZZ(DEP)",
+      "ZZAAA",
+      "ZZBBB",
+      "ZZCCC",
+      "ZZDDD",
+      "ZZZZ(DEST)"
+    ],
+    "airway_expanded": {
+      "Y999": [
+        "ZZBBB",
+        "ZZCCC"
+      ]
+    },
+    "warnings": 0,
+    "file": "fpl2012/edge/e01_airway_forward.fpl",
+    "navdata": "navdata/test_fictitious_navdata.json",
+    "dep_zzzz": {
+      "lat": 53.5,
+      "lon": 3.0
+    },
+    "dest_zzzz": {
+      "lat": 56.0,
+      "lon": 3.0
+    }
+  },
+  "e02_airway_reverse": {
+    "resolved": [
+      "ZZZZ(DEP)",
+      "ZZDDD",
+      "ZZCCC",
+      "ZZBBB",
+      "ZZAAA",
+      "ZZZZ(DEST)"
+    ],
+    "airway_expanded": {
+      "Y999": [
+        "ZZCCC",
+        "ZZBBB"
+      ]
+    },
+    "warnings": 0,
+    "file": "fpl2012/edge/e02_airway_reverse.fpl",
+    "navdata": "navdata/test_fictitious_navdata.json",
+    "dep_zzzz": {
+      "lat": 53.5,
+      "lon": 3.0
+    },
+    "dest_zzzz": {
+      "lat": 56.0,
+      "lon": 3.0
+    }
+  },
+  "e03_speed_level_change": {
+    "initial": {
+      "speed_kt": 400,
+      "level_ft": 25000
+    },
+    "changes": [
+      {
+        "at": "ZZBBB",
+        "speed_kt": 420,
+        "level_ft": 31000
+      }
+    ],
+    "warnings": 0,
+    "file": "fpl2012/edge/e03_speed_level_change.fpl",
+    "navdata": "navdata/test_fictitious_navdata.json",
+    "dep_zzzz": {
+      "lat": 53.5,
+      "lon": 3.0
+    },
+    "dest_zzzz": {
+      "lat": 56.0,
+      "lon": 3.0
+    }
+  },
+  "e04_bearing_distance": {
+    "derived_point": {
+      "token": "ZZBBB090030",
+      "lat": 54.49695,
+      "lon": 3.8604,
+      "tolerance_deg": 0.01
+    },
+    "warnings_contain": [
+      "magnetic variation ignored"
+    ],
+    "file": "fpl2012/edge/e04_bearing_distance.fpl",
+    "navdata": "navdata/test_fictitious_navdata.json",
+    "dep_zzzz": {
+      "lat": 53.5,
+      "lon": 3.0
+    },
+    "dest_zzzz": {
+      "lat": 56.0,
+      "lon": 3.0
+    }
+  },
+  "e05_duplicate_name": {
+    "chosen": {
+      "ZZDUP": {
+        "lat": 54.75,
+        "lon": 3.5
+      }
+    },
+    "note": "ZZDUP exists twice; the one near the previous point must be chosen",
+    "file": "fpl2012/edge/e05_duplicate_name.fpl",
+    "navdata": "navdata/test_fictitious_navdata.json",
+    "dep_zzzz": {
+      "lat": 53.5,
+      "lon": 3.0
+    },
+    "dest_zzzz": {
+      "lat": 56.0,
+      "lon": 3.0
+    }
+  },
+  "e06_unknown_point": {
+    "resolved": [
+      "ZZZZ(DEP)",
+      "ZZAAA",
+      "ZZCCC",
+      "ZZZZ(DEST)"
+    ],
+    "unresolved": [
+      "ZZXXX"
+    ],
+    "gap_between": [
+      "ZZAAA",
+      "ZZCCC"
+    ],
+    "file": "fpl2012/edge/e06_unknown_point.fpl",
+    "navdata": "navdata/test_fictitious_navdata.json",
+    "dep_zzzz": {
+      "lat": 53.5,
+      "lon": 3.0
+    },
+    "dest_zzzz": {
+      "lat": 56.0,
+      "lon": 3.0
+    }
+  },
+  "e07_ifr_to_vfr": {
+    "flight_rules": "Y",
+    "rules_change": {
+      "at": "ZZBBB",
+      "to": "VFR"
+    },
+    "file": "fpl2012/edge/e07_ifr_to_vfr.fpl",
+    "navdata": "navdata/test_fictitious_navdata.json",
+    "dep_zzzz": {
+      "lat": 53.5,
+      "lon": 3.0
+    },
+    "dest_zzzz": {
+      "lat": 56.0,
+      "lon": 3.0
+    }
+  },
+  "e08_truncated": {
+    "resolved": [
+      "ZZZZ(DEP)",
+      "ZZAAA",
+      "ZZBBB"
+    ],
+    "truncated": true,
+    "note": "route ends at ZZBBB; destination drawn only as marker, no segment",
+    "file": "fpl2012/edge/e08_truncated.fpl",
+    "navdata": "navdata/test_fictitious_navdata.json",
+    "dep_zzzz": {
+      "lat": 53.5,
+      "lon": 3.0
+    },
+    "dest_zzzz": {
+      "lat": 56.0,
+      "lon": 3.0
+    }
+  },
+  "e09_metric_units": {
+    "initial": {
+      "speed_mps": 208.33,
+      "level_m": 10000
+    },
+    "file": "fpl2012/edge/e09_metric_units.fpl",
+    "navdata": "navdata/test_fictitious_navdata.json",
+    "dep_zzzz": {
+      "lat": 53.5,
+      "lon": 3.0
+    },
+    "dest_zzzz": {
+      "lat": 56.0,
+      "lon": 3.0
+    }
+  },
+  "e10_mach": {
+    "initial": {
+      "mach": 0.82,
+      "level_ft": 35000
+    },
+    "note": "Mach kept as Mach; no TAS conversion required in MVP",
+    "file": "fpl2012/edge/e10_mach.fpl",
+    "navdata": "navdata/test_fictitious_navdata.json",
+    "dep_zzzz": {
+      "lat": 53.5,
+      "lon": 3.0
+    },
+    "dest_zzzz": {
+      "lat": 56.0,
+      "lon": 3.0
+    }
+  },
+  "e11_coordinates_7_and_11": {
+    "resolved_coords": [
+      [
+        54.0,
+        3.0
+      ],
+      [
+        54.5,
+        3.25
+      ],
+      [
+        55.0,
+        3.0
+      ]
+    ],
+    "warnings": 0,
+    "file": "fpl2012/edge/e11_coordinates_7_and_11.fpl",
+    "navdata": "navdata/test_fictitious_navdata.json",
+    "dep_zzzz": {
+      "lat": 53.5,
+      "lon": 3.0
+    },
+    "dest_zzzz": {
+      "lat": 56.0,
+      "lon": 3.0
+    }
+  },
+  "m01_missing_item16": {
+    "file": "malformed/m01_missing_item16.fpl",
+    "expect": "parse error naming the missing item, no crash"
+  },
+  "m02_not_a_flightplan": {
+    "file": "malformed/m02_not_a_flightplan.txt",
+    "expect": "unknown format error"
+  },
+  "m03_truncated": {
+    "file": "malformed/m03_truncated.xml",
+    "expect": "XML syntax error with line number, no crash"
+  },
+  "m04_other_xml": {
+    "file": "malformed/m04_other_xml.xml",
+    "expect": "\"not a FIXM document\" error"
+  },
+  "f01_altitudes_in_feet": {
+    "file": "fixm/variants/f01_altitudes_in_feet.xml",
+    "expect": "identical to case 1 after unit normalisation; every altitude within 0.1 m of case 1"
+  },
+  "f02_all_absolute_times": {
+    "file": "fixm/variants/f02_all_absolute_times.xml",
+    "expect": "identical times to case 1 (last point 2024-06-20T01:02:26Z)"
+  },
+  "a01_EHAM_LFPG": {
+    "fpl": "fpl2012/EHAM-LFPG_TST100.fpl",
+    "fixm": "fixm/EHAM-LFPG_TST100_FFP.xml",
+    "navdata": "navdata/test_airports.json",
+    "airports": {
+      "EHAM": {
+        "lat": 52.308056,
+        "lon": 4.764167,
+        "elev_m": -3.0
+      },
+      "LFPG": {
+        "lat": 49.009722,
+        "lon": 2.547778,
+        "elev_m": 119.0
+      }
+    },
+    "fpl_resolved_coords": [
+      [
+        52.0,
+        4.5
+      ],
+      [
+        51.0,
+        4.0
+      ],
+      [
+        50.5,
+        3.5
+      ],
+      [
+        49.75,
+        3.0
+      ]
+    ],
+    "capabilities": {
+      "standard": true,
+      "comm": [
+        "Y"
+      ],
+      "datalink": [],
+      "nav": [
+        "D",
+        "F",
+        "G",
+        "I",
+        "R",
+        "W"
+      ],
+      "pbn": [
+        "A1",
+        "B1",
+        "D1",
+        "O1",
+        "S1"
+      ],
+      "surveillance": [
+        "S"
+      ],
+      "other_datalink": null,
+      "other_surveillance": null
+    },
+    "capabilities_equal_fpl_fixm": true,
+    "fixm_points": 8,
+    "fixm_unnamed_points": 6,
+    "fixm_toc_nm": 75.0,
+    "fixm_tod_nm": 123.0,
+    "total_distance_nm": 216.1,
+    "diff": "same horizontal waypoints; FPL2012 has no TOC/TOD and estimated profile; FIXM has synthetic profile; FIXM-only fields: GUFI, IATA designator, takeoffMass",
+    "note": "Route uses coordinate waypoints only, so FPL2012 needs no navdata apart from the two airports."
+  }
+}

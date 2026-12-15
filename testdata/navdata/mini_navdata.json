@@ -1,0 +1,115 @@
+{
+  "_note": "TEST-ONLY mini navdata, extracted from FIXM CCB example C-4 (not for operational use). Contains only en-route fixes, airports and airways of this one route. SID/STAR procedure points (DM060, DM063, BAM) are deliberately EXCLUDED so the FPL2012 reconstruction shows what is lost without procedure data.",
+  "source": "C-4_Filed_Flight_Plan_EXAMPLE_001.xml (Copyright (c) 2024 Members of the FIXM CCB, BSD licence)",
+  "points": {
+    "EDDM": {
+      "type": "airport",
+      "lat": 48.3537833,
+      "lon": 11.7860861
+    },
+    "GIVMI": {
+      "type": "fix",
+      "lat": 48.7010944,
+      "lon": 11.3648028
+    },
+    "ERNAS": {
+      "type": "fix",
+      "lat": 48.8447222,
+      "lon": 11.2194444
+    },
+    "TALAL": {
+      "type": "fix",
+      "lat": 49.1083333,
+      "lon": 11.0852778
+    },
+    "ERMEL": {
+      "type": "fix",
+      "lat": 49.1877778,
+      "lon": 11.0447222
+    },
+    "INBED": {
+      "type": "fix",
+      "lat": 49.3875,
+      "lon": 10.9416667
+    },
+    "REKDI": {
+      "type": "fix",
+      "lat": 49.655,
+      "lon": 10.4325
+    },
+    "LOHRE": {
+      "type": "fix",
+      "lat": 50.0669444,
+      "lon": 9.4863889
+    },
+    "TEKTU": {
+      "type": "fix",
+      "lat": 50.3427778,
+      "lon": 9.1363889
+    },
+    "SOGMI": {
+      "type": "fix",
+      "lat": 50.5275,
+      "lon": 8.8991667
+    },
+    "ARPEG": {
+      "type": "fix",
+      "lat": 51.0165917,
+      "lon": 8.3063389
+    },
+    "BADGO": {
+      "type": "fix",
+      "lat": 51.0961111,
+      "lon": 8.2355556
+    },
+    "ABILU": {
+      "type": "fix",
+      "lat": 51.41,
+      "lon": 7.9541667
+    },
+    "ADEMI": {
+      "type": "fix",
+      "lat": 51.4827778,
+      "lon": 7.8886111
+    },
+    "INBAX": {
+      "type": "fix",
+      "lat": 51.455,
+      "lon": 7.7322222
+    },
+    "DOMUX": {
+      "type": "fix",
+      "lat": 51.41985,
+      "lon": 7.5363556
+    },
+    "EDDL": {
+      "type": "airport",
+      "lat": 51.280925,
+      "lon": 6.7573111
+    }
+  },
+  "airways": {
+    "Y101": [
+      "GIVMI",
+      "ERNAS",
+      "TALAL",
+      "ERMEL",
+      "INBED"
+    ],
+    "Z850": [
+      "LOHRE",
+      "TEKTU",
+      "SOGMI",
+      "ARPEG",
+      "BADGO",
+      "ABILU",
+      "ADEMI"
+    ],
+    "T854": [
+      "ADEMI",
+      "INBAX",
+      "DOMUX"
+    ]
+  },
+  "procedures": {}
+}
