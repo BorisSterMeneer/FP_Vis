@@ -14,13 +14,29 @@ def test_every_expected_case_is_referenced_by_a_test(expected):
     assert missing == []
 
 
-@pytest.mark.skip(reason="step 9")
 def test_a01_eham_lfpg_fixm_validates_against_xsd():
     """Step 9: validate fixm/EHAM-LFPG_TST100_FFP.xml against FFICE-Msg-1.1.0 FiledFlightPlan.xsd."""
-    raise NotImplementedError
+    from lxml import etree
+
+    root = Path(__file__).resolve().parent.parent
+    xsd_path = next(root.glob("data/schemas/**/FiledFlightPlan.xsd"))
+    schema = etree.XMLSchema(etree.parse(str(xsd_path)))
+    document = etree.parse(str(root / "testdata/fixm/EHAM-LFPG_TST100_FFP.xml"))
+    assert schema.validate(document), "\n".join(str(error) for error in schema.error_log)
 
 
-@pytest.mark.skip(reason="step 9")
-def test_ourairports_fetch_script():
-    """Step 9: tools/fetch_ourairports.py downloads airports.csv into data/navdata/ (moved here from step 3)."""
-    raise NotImplementedError
+def test_ourairports_fetch_script(tmp_path, monkeypatch):
+    """Step 9: tools/fetch_ourairports.py downloads airports.csv into data/navdata/."""
+    import tools.fetch_ourairports as fetch
+
+    class Response:
+        content = b"id,ident,type,latitude_deg,longitude_deg\n"
+
+        def raise_for_status(self):
+            return None
+
+    monkeypatch.setattr(fetch.requests, "get", lambda *args, **kwargs: Response())
+    output = tmp_path / "navdata" / "airports.csv"
+    result = fetch.fetch_ourairports(output=output)
+    assert result == output
+    assert output.read_bytes() == Response.content

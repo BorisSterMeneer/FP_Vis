@@ -1,4 +1,4 @@
-<!-- SYNTHETIC TEST FILE derived from the structure of FIXM CCB example C-4 (Copyright (c) 2024 Members of the FIXM CCB, BSD licence). NOT FOR OPERATIONAL USE. Trajectory, times and profile are synthetic. NOT YET XSD-VALIDATED: validate against FFICE-Msg-1.1.0 FiledFlightPlan.xsd. -->
+<!-- SYNTHETIC TEST FILE derived from the structure of FIXM CCB example C-4 (Copyright (c) 2024 Members of the FIXM CCB, BSD licence). NOT FOR OPERATIONAL USE. Trajectory, times and profile are synthetic. Validate against FFICE-Msg-1.1.0 FiledFlightPlan.xsd. -->
 <ffice:FficeMessage xmlns:ffice="http://www.fixm.aero/app/ffice/1.1" xmlns:fb="http://www.fixm.aero/base/4.3" xmlns:fx="http://www.fixm.aero/flight/4.3" xmlns:xs="http://www.w3.org/2001/XMLSchema-instance" xs:schemaLocation="http://www.fixm.aero/app/ffice/1.1 https://fixm.aero/releases/FFICE-Msg-1.1.0/schemas/applications/fficemessage/fficetemplates/filedflightplan/FiledFlightPlan.xsd" xs:type="ffice:FficeFFP_FficeMessageType">
 <ffice:flight>
 <fx:aircraft>
@@ -13,7 +13,8 @@
 <fx:communicationCapabilityCode>Y</fx:communicationCapabilityCode>
 </fx:communication>
 <fx:navigation>
-<fx:navigationCapabilityCode>D F G I R W</fx:navigationCapabilityCode>
+<fx:navigationCapabilityCode>D F G I W</fx:navigationCapabilityCode>
+<fx:otherNavigationCapabilities>R</fx:otherNavigationCapabilities>
 <fx:performanceBasedCode>A1 B1 D1 O1 S1</fx:performanceBasedCode>
 </fx:navigation>
 <fx:standardCapabilities>STANDARD</fx:standardCapabilities>

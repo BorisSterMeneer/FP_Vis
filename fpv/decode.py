@@ -561,6 +561,7 @@ def build_decoded(model: FlightModel) -> list[dict[str, Any]]:
     assigned = _assign_fixm_keys(model) if fixm else {}
     item19 = {} if fixm else _item19(model)
     groups: list[dict[str, Any]] = []
+    mapped_rows: dict[str, dict[str, Any]] = {}
     for section in _SECTIONS:
         rows = []
         for row in mapping.mappings_for(section):
@@ -570,7 +571,9 @@ def build_decoded(model: FlightModel) -> list[dict[str, Any]]:
             else:
                 value = item19.get(ITEM19_KEYS.get(row.item, "")) if section == "item19" else _split_item(model, row)
                 raw = [{"text": value}] if value else []
-            rows.append(_row(row, model, raw, more))
+            decoded_row = _row(row, model, raw, more)
+            rows.append(decoded_row)
+            mapped_rows[_owner(row)] = decoded_row
         groups.append({"id": section, "title": LABELS[f"sec_{section}"], "rows": rows})
 
     only_rows = []
@@ -586,6 +589,31 @@ def build_decoded(model: FlightModel) -> list[dict[str, Any]]:
             other_rows.append({"item": "", "label": key, "help": "", "raw": [{"text": raw[0]["text"]}], "raw_more": 0,
                                "meaning": [], "fpl_item": "", "fixm_path": key, "present": True})
         groups.append({"id": "other", "title": LABELS["sec_other"], "rows": other_rows})
+    hook_rows: dict[str, dict[str, Any]] = {}
+    for extension in model.extensions:
+        hook = extension["path"].removeprefix("flight/")
+        if hook not in hook_rows:
+            normal_hook = _normalise_key(hook)
+            candidates = [
+                (abs(len(path.split("/")) - len(normal_hook.split("/"))), mapped)
+                for mapped in mapping.FIELD_MAPPINGS for path in _row_paths(mapped)
+                if path == normal_hook or path.startswith(normal_hook + "/") or normal_hook.startswith(path + "/")
+            ]
+            row = {"item": "", "label": f"Core: {hook}", "help": "", "raw": [], "raw_more": 0,
+                   "meaning": [], "fpl_item": "", "fixm_path": hook, "present": False, "extensions": []}
+            if candidates:
+                mapped = min(candidates, key=lambda candidate: candidate[0])[1]
+                group = next(group for group in groups if group["id"] == mapped.section)
+                index = group["rows"].index(mapped_rows[_owner(mapped)])
+                group["rows"].insert(index, row)
+            else:
+                group = next((group for group in groups if group["id"] == "other"), None)
+                if group is None:
+                    group = {"id": "other", "title": LABELS["sec_other"], "rows": []}
+                    groups.append(group)
+                group["rows"].append(row)
+            hook_rows[hook] = row
+        hook_rows[hook]["extensions"].append(extension)
     return groups
 
 

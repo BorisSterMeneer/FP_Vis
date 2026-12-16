@@ -131,13 +131,14 @@ def set_(path,val):
 set_('fx:aircraft/fx:aircraftType/fx:icaoAircraftTypeDesignator','A320')
 set_('fx:aircraft/fx:registration','PHTST')
 set_('fx:aircraft/fx:capabilities/fx:navigation/fx:performanceBasedCode','A1 B1 D1 O1 S1')
-# equipment must match the FPL2012 of this case: item 10 SDFGIRWY/S, no DAT/ SUR/
+# equipment must match the FPL2012 of this case: item 10 SDFGIWY/S, no DAT/ SUR/
 cap=fl.find('fx:aircraft/fx:capabilities',NS)
 com=cap.find('fx:communication',NS)
 for tag in ('fx:datalinkCommunicationCapabilityCode','fx:otherDatalinkCapabilities'):
     e=com.find(tag,NS); com.remove(e)
 com.find('fx:communicationCapabilityCode',NS).text='Y'
-cap.find('fx:navigation/fx:navigationCapabilityCode',NS).text='D F G I R W'
+cap.find('fx:navigation/fx:navigationCapabilityCode',NS).text='D F G I W'
+etree.SubElement(cap.find('fx:navigation',NS),FX+'otherNavigationCapabilities').text='R'
 sur=cap.find('fx:surveillance',NS)
 sur.remove(sur.find('fx:otherSurveillanceCapabilities',NS))
 sur.find('fx:surveillanceCapabilityCode',NS).text='S'
@@ -187,7 +188,7 @@ ri.find('fx:totalEstimatedElapsedTime',NS).text='P0Y0M0DT0H36M0S'
 des.find('fx:takeoffMass',NS).text='65000.0'
 ff.find('ffice:uniqueMessageIdentifier',NS).text='00000000-0000-4000-8000-0000000001aa'
 xml=etree.tostring(ff,encoding='unicode')
-xml='<!-- SYNTHETIC TEST FILE derived from the structure of FIXM CCB example C-4 (Copyright (c) 2024 Members of the FIXM CCB, BSD licence). NOT FOR OPERATIONAL USE. Trajectory, times and profile are synthetic. NOT YET XSD-VALIDATED: validate against FFICE-Msg-1.1.0 FiledFlightPlan.xsd. -->\n'+xml
+xml='<!-- SYNTHETIC TEST FILE derived from the structure of FIXM CCB example C-4 (Copyright (c) 2024 Members of the FIXM CCB, BSD licence). NOT FOR OPERATIONAL USE. Trajectory, times and profile are synthetic. Validate against FFICE-Msg-1.1.0 FiledFlightPlan.xsd. -->\n'+xml
 w('fixm/EHAM-LFPG_TST100_FFP.xml',xml)
 expected['a01_EHAM_LFPG']={'fpl':'fpl2012/EHAM-LFPG_TST100.fpl','fixm':'fixm/EHAM-LFPG_TST100_FFP.xml',
  'navdata':'navdata/test_airports.json',

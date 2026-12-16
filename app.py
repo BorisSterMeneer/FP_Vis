@@ -1,10 +1,12 @@
 from pathlib import Path
 import json
+import time
 import webbrowser
 from dataclasses import asdict
 
 from flask import Flask, jsonify, render_template, request
 from lxml import etree
+from werkzeug.exceptions import RequestEntityTooLarge
 
 from fpv.decode import build_panel
 from fpv.detect import detect_format
@@ -21,7 +23,21 @@ from fpv.timing import flight_timing
 
 BASE_DIR = Path(__file__).resolve().parent
 app = Flask(__name__, static_folder="static", template_folder="templates")
+MAX_UPLOAD_BYTES = 5 * 1024 * 1024
+app.config["MAX_CONTENT_LENGTH"] = 2 * MAX_UPLOAD_BYTES + 64 * 1024
 _navdata_cache: tuple[tuple, Navdata] | None = None
+
+
+@app.errorhandler(RequestEntityTooLarge)
+def upload_too_large(_error):
+    return jsonify({"error": "Upload too large. Each flight plan must be at most 5 MB."}), 413
+
+
+def read_upload(file):
+    data = file.read(MAX_UPLOAD_BYTES + 1)
+    if len(data) > MAX_UPLOAD_BYTES:
+        raise RequestEntityTooLarge()
+    return data
 
 
 def get_navdata() -> Navdata:
@@ -87,7 +103,7 @@ def parse_flight_plan():
         return jsonify({"error": "Slot must be A or B."}), 400
 
     filename = file.filename or "flight-plan"
-    data = file.read()
+    data = read_upload(file)
     try:
         config = ProfileConfig(
             climb_ft_per_nm=float(request.form.get("climb_ft_per_nm", 400)),
@@ -97,15 +113,20 @@ def parse_flight_plan():
     except (ValueError, OverflowError) as exc:
         return jsonify({"slot": slot, "filename": filename, "error": f"Invalid profile settings: {exc}"}), 400
     try:
+        start = time.perf_counter()
         model = parse_model(data, filename, config)
+        parse_time_ms = (time.perf_counter() - start) * 1000
     except NavdataError as exc:
         return jsonify({"slot": slot, "filename": filename, "error": f"Navdata problem: {exc}"}), 500
     except (FlightPlanParseError, ValueError, etree.XMLSyntaxError) as exc:
         return jsonify({"slot": slot, "filename": filename, "error": str(exc)}), 400
+    if request.form.get("hide_extension_data") == "true":
+        model.extensions = []
     return jsonify({
         "slot": slot,
         "filename": filename,
         "format": model.source_format,
+        "parse_time_ms": round(parse_time_ms, 2),
         "model": model_to_dict(model),
         "timing": flight_timing(model),
         "scene": build_scene(model),
@@ -120,7 +141,7 @@ def compare_flight_plans():
     if any(file is None for file in files):
         return jsonify({"error": "Both flight plan files are required."}), 400
     try:
-        models = [parse_model(file.read(), file.filename or "flight-plan", ProfileConfig()) for file in files]
+        models = [parse_model(read_upload(file), file.filename or "flight-plan", ProfileConfig()) for file in files]
     except NavdataError as exc:
         return jsonify({"error": f"Navdata problem: {exc}"}), 500
     except (FlightPlanParseError, ValueError, etree.XMLSyntaxError) as exc:

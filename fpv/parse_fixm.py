@@ -151,6 +151,9 @@ def _collect_extensions(root, warnings: list[str]) -> list[dict]:
                 walk(child, True)
             elif namespace not in STANDARD_NS and not inside_extension:
                 warnings.append(f"Non-standard element {{{namespace}}}{_local(child)} at {path}.")
+                leaves = _leaves(child)
+                if not any(_is_element(c) for c in child) and child.text and child.text.strip():
+                    leaves = [{"path": _local(child), "value": child.text.strip()}]
                 entries.append({
                     "kind": "non_standard",
                     "namespace": namespace,
@@ -158,7 +161,7 @@ def _collect_extensions(root, warnings: list[str]) -> list[dict]:
                     "type": None,
                     "path": path,
                     "xml_snippet": _snippet(child),
-                    "leaves": _leaves(child),
+                    "leaves": leaves,
                 })
             else:
                 walk(child, inside_extension)
@@ -259,16 +262,27 @@ def _capabilities(flight) -> Capabilities:
         for path, entry in _raw_fields(node).items()
         if re.sub(r"\[\d+\]", "", path) not in _CAPABILITY_PATHS
     }
+    nav = codes("fx:navigation/fx:navigationCapabilityCode")
+    other_nav_text = free_text("fx:navigation/fx:otherNavigationCapabilities")
+    other_nav_codes = sorted_codes((other_nav_text or "").split())
+    known_other_nav = [code for code in other_nav_codes if code in {"R"}]
+    nav = sorted_codes([*nav, *known_other_nav])
+    if known_other_nav:
+        remaining_other_nav = sorted(
+            code for code in other_nav_codes if code not in known_other_nav
+        )
+        other_nav_text = " ".join(remaining_other_nav) or None
+
     return Capabilities(
         comm=codes("fx:communication/fx:communicationCapabilityCode"),
         datalink=codes("fx:communication/fx:datalinkCommunicationCapabilityCode"),
-        nav=codes("fx:navigation/fx:navigationCapabilityCode"),
+        nav=nav,
         pbn=codes("fx:navigation/fx:performanceBasedCode"),
         surveillance=codes("fx:surveillance/fx:surveillanceCapabilityCode"),
         standard=node.find("fx:standardCapabilities", NS) is not None,
         other_comm=free_text("fx:communication/fx:otherCommunicationCapabilities"),
         other_datalink=free_text("fx:communication/fx:otherDatalinkCapabilities"),
-        other_nav=free_text("fx:navigation/fx:otherNavigationCapabilities"),
+        other_nav=other_nav_text,
         other_surveillance=free_text("fx:surveillance/fx:otherSurveillanceCapabilities"),
         special_handling=[c for text in _all_texts(flight, "fx:specialHandling") for c in text.split()],
         selcal=free_text("fx:communication/fx:selectiveCallingCode"),
@@ -554,13 +568,15 @@ def parse_fixm(
     else:
         xml_bytes = data
 
-    parser = etree.XMLParser(resolve_entities=False, no_network=True)
+    parser = etree.XMLParser(resolve_entities=False, no_network=True, load_dtd=False, huge_tree=False)
     try:
         root = etree.fromstring(xml_bytes, parser)
     except etree.XMLSyntaxError as exc:
         line = getattr(exc, "lineno", None)
         where = f" at line {line}" if line else ""
         raise FlightPlanParseError(f"XML syntax error{where}: {exc.msg}", line=line) from exc
+    if root.getroottree().docinfo.doctype:
+        raise FlightPlanParseError("XML documents containing a DOCTYPE are not supported.")
     if root.tag != _q(FFICE_NS, "FficeMessage"):
         raise NotFixmDocumentError(
             f"Not a FIXM document: root element is {root.tag}, expected ffice:FficeMessage."

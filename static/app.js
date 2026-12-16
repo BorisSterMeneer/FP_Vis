@@ -38,6 +38,8 @@ const MARKER_PX = { filed: 9, airway: 5, toc_tod: 9, estimated: 7 };
 const PLOTLY_DASH = { solid: "solid", dashed: "dash", dotted: "dot" };
 
 const state = { A: null, B: null };      // { filename, data } per slot, data = /api/parse response
+const slotErrors = { A: null, B: null };
+const uploadVersion = { A: 0, B: 0 };
 let viewer = null;
 let exaggeration = 5;
 let panelSlot = "A";                     // flight shown in the Summary / Decoded fields tabs
@@ -256,10 +258,13 @@ function describeSlot(slot) {
   status.classList.remove("error");
   status.replaceChildren();
   document.querySelector(`#slot${slot} .clear`).hidden = !item;
-  if (!item) return;
+  if (!item) {
+    if (slotErrors[slot]) setStatus(slot, slotErrors[slot], true);
+    return;
+  }
   const { data } = item;
   const lines = [
-    `${STRINGS.loaded}: ${item.filename} - ${data.format}, ${data.model.points.length} ${STRINGS.points}, ${data.model.warnings.length} ${STRINGS.warnings}`,
+    `${STRINGS.loaded}: ${item.filename} - ${data.format}, ${data.model.points.length} ${STRINGS.points}, ${data.model.warnings.length} ${STRINGS.warnings}; parsed in ${data.parse_time_ms} ms`,
   ];
   if (data.format === "FPL2012") lines.push(STRINGS.estimatedNote);
   if (data.scene.gaps.length) {
@@ -334,9 +339,12 @@ function renderDecoded(item) {
   const root = el("div");
   const showEmpty = document.querySelector("#showEmpty").checked;
   const fixm = item.data.format === "FIXM";
+  const hideExtensions = document.querySelector("#hideExtensions").checked;
   root.append(el("p", "note", STRINGS.decodedNote));
   for (const group of item.data.panel.decoded) {
-    const rows = group.rows.filter(row => row.present || showEmpty);
+    const rows = group.rows.filter(row =>
+      !(hideExtensions && row.extensions?.length && !row.present) &&
+      (row.present || showEmpty || (!hideExtensions && row.extensions?.length)));
     if (!rows.length) continue;
     const section = el("section", "decoded-group");
     section.append(el("h3", null, group.title));
@@ -349,6 +357,8 @@ function renderDecoded(item) {
     const body = el("tbody");
     for (const row of rows) {
       const tr = el("tr", row.present ? null : "absent");
+      tr.dataset.item = row.item;
+      tr.dataset.fixmPath = row.fixm_path;
       tr.append(el("td", "item", row.item));
       const label = el("td", "field");
       const name = el("div", "field-name", row.label);
@@ -360,6 +370,14 @@ function renderDecoded(item) {
       const meaning = el("td", "meaning");
       row.meaning.forEach(line => meaning.append(el("div", null, line)));
       (row.warnings || []).forEach(line => meaning.append(el("div", "field-warning", line)));
+      if (!hideExtensions) {
+        (row.extensions || []).forEach(extension => {
+          const block = el("div", "extension-entry");
+          block.append(el("div", "extension-label", `extension at ${extension.path} — ${extension.namespace_name || "unknown namespace"}`));
+          extension.leaves.forEach(leaf => block.append(el("div", null, `${leaf.path} = ${leaf.value}`)));
+          meaning.append(block);
+        });
+      }
       tr.append(meaning);
       body.append(tr);
     }
@@ -368,6 +386,91 @@ function renderDecoded(item) {
     root.append(section);
   }
   return root;
+}
+
+function showWarningTarget(slot, warning) {
+  panelSlot = slot;
+  renderDetails();
+  selectTab("tabDecoded");
+  const pointMatch = warning.match(/^(?:Unknown point|Bearing\/distance) ([^: ]+)/);
+  const itemMatch = warning.match(/Item (10|13|15|16|18)(?:\s+([A-Z]+)\/)?/i);
+  const field = pointMatch ? "15c" : itemMatch ? (itemMatch[2] || (itemMatch[1] === "15" ? "15c" : itemMatch[1])) :
+    warning.includes("PBN/") ? "PBN" : null;
+  if (field) {
+    const row = [...document.querySelectorAll("#panelDecoded tr[data-item]")].find(node => node.dataset.item.startsWith(field));
+    if (row) {
+      row.classList.add("highlighted-field");
+      row.scrollIntoView({ block: "center" });
+    }
+  }
+  if (pointMatch && viewer) {
+    const points = state[slot].data.model.points;
+    const index = points.findIndex(point => point.name === pointMatch[1]);
+    const point = points[index];
+    const nearest = index < 0 ? null : point.resolved ? point : points.slice(0, index).reverse().find(p => p.resolved && p.lat !== null && p.lon !== null) ||
+      points.slice(index + 1).find(p => p.resolved && p.lat !== null && p.lon !== null);
+    if (nearest) viewer.camera.flyTo({
+      destination: Cesium.Cartesian3.fromDegrees(nearest.lon, nearest.lat, Math.max((nearest.alt_m || 0) * exaggeration + 50000, 50000)),
+      duration: 1.5,
+    });
+  }
+}
+
+function renderExtensionsAndWarnings() {
+  const root = document.querySelector("#panelExtensions");
+  root.replaceChildren();
+  for (const slot of ["A", "B"]) {
+    if (!state[slot]) continue;
+    const item = state[slot];
+    root.append(el("h3", null, `Flight ${slot}: warnings`));
+    if (!item.data.model.warnings.length) {
+      root.append(el("p", "note", "No warnings."));
+    } else {
+      const list = el("ul", "warning-list");
+      item.data.model.warnings.forEach(warning => {
+        const li = el("li");
+        li.append(el("strong", null, warning.startsWith("Vertical profile and times are ESTIMATED:") ? "Info: " : "Warning: "));
+        if (/^(?:Unknown point|Bearing\/distance) [^: ]+/.test(warning) ||
+            /Item (?:10|13|15|16)\b|Item 18\s+[A-Z]+\/|PBN\//i.test(warning)) {
+          const button = el("button", "warning-link", warning);
+          button.type = "button";
+          button.addEventListener("click", () => showWarningTarget(slot, warning));
+          li.append(button);
+        } else {
+          li.append(document.createTextNode(warning));
+        }
+        list.append(li);
+      });
+      root.append(list);
+    }
+  }
+  const item = state[panelSlot];
+  if (!item) return;
+  root.append(el("h3", null, `Flight ${panelSlot}: extensions`));
+  if (document.querySelector("#hideExtensions").checked) {
+    root.append(el("p", "note", "Extension data is hidden."));
+    return;
+  }
+  const groups = new Map();
+  item.data.model.extensions.forEach(extension => {
+    const key = extension.namespace_name || extension.namespace || "Unknown namespace";
+    if (!groups.has(key)) groups.set(key, []);
+    groups.get(key).push(extension);
+  });
+  if (!groups.size) root.append(el("p", "note", "No extension data."));
+  for (const [namespace, extensions] of groups) {
+    root.append(el("h4", null, namespace));
+    extensions.forEach(extension => {
+      const section = el("section", "extension-entry");
+      section.append(el("div", "extension-label", `${extension.kind} at ${extension.path}`));
+      if (extension.type) section.append(el("div", null, `Type: ${extension.type}`));
+      extension.leaves.forEach(leaf => section.append(el("div", null, `${leaf.path} = ${leaf.value}`)));
+      const details = el("details");
+      details.append(el("summary", null, "XML snippet"), el("pre", null, extension.xml_snippet));
+      section.append(details);
+      root.append(section);
+    });
+  }
 }
 
 function comparisonValue(value) {
@@ -467,6 +570,7 @@ function renderDetails() {
   if (!item) return;
   summary.append(renderSummary(item));
   decoded.append(renderDecoded(item));
+  renderExtensionsAndWarnings();
   renderComparison();
 }
 
@@ -493,6 +597,7 @@ for (const radio of document.querySelectorAll("input[name=panelSlot]")) {
   radio.addEventListener("change", () => { panelSlot = radio.value; renderDetails(); });
 }
 document.querySelector("#showEmpty").addEventListener("change", renderDetails);
+document.querySelector("#hideExtensions").addEventListener("change", renderDetails);
 
 function refresh() {
   describeSlot("A");
@@ -506,6 +611,8 @@ function refresh() {
 // ---------------------------------------------------------------- upload
 
 async function upload(slot, file) {
+  const version = ++uploadVersion[slot];
+  slotErrors[slot] = null;
   setStatus(slot, STRINGS.reading);
   const form = new FormData();
   form.append("file", file);
@@ -515,6 +622,7 @@ async function upload(slot, file) {
   try {
     const response = await fetch("/api/parse", { method: "POST", body: form });
     const data = await response.json();
+    if (version !== uploadVersion[slot]) return;
     if (data.navdata) banner.hidden = !data.navdata.is_test;
     if (response.ok && !data.error) {
       state[slot] = { filename: file.name, file, data };
@@ -525,16 +633,19 @@ async function upload(slot, file) {
       message = data.error || "The flight plan could not be read.";
     }
   } catch (error) {
+    if (version !== uploadVersion[slot]) return;
     state[slot] = null;
     message = `The flight plan could not be read: ${error.message}`;
   }
+  slotErrors[slot] = message;
   refresh();
   updateComparison();
-  if (message) setStatus(slot, message, true);
   if (ok && viewer) flyToRoute();
 }
 
 function clearSlot(slot) {
+  uploadVersion[slot]++;
+  slotErrors[slot] = null;
   state[slot] = null;
   document.querySelector(`#file${slot}`).value = "";
   refresh();

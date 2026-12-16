@@ -34,16 +34,16 @@
           <p><span class="swatch swatch-a"></span><strong>Flight A</strong> &ndash; drop an FPL2012 or FIXM file here</p>
           <input type="file" id="fileA" accept=".xml,.fpl,.txt">
           <button type="button" class="clear" data-slot="A" hidden>Remove</button>
+          <div class="slot-status" id="statusA" role="status"></div>
         </div>
-        <div class="slot-status" id="statusA" role="status"></div>
       </div>
       <div class="slot" id="slotB" data-slot="B">
         <div class="drop-zone">
           <p><span class="swatch swatch-b"></span><strong>Flight B</strong> &ndash; drop an FPL2012 or FIXM file here</p>
           <input type="file" id="fileB" accept=".xml,.fpl,.txt">
           <button type="button" class="clear" data-slot="B" hidden>Remove</button>
+          <div class="slot-status" id="statusB" role="status"></div>
         </div>
-        <div class="slot-status" id="statusB" role="status"></div>
       </div>
       <table class="timing" id="timingTable" hidden>
         <caption>Flight time (h:mm:ss)</caption>
@@ -58,14 +58,17 @@
             <label><input type="radio" name="panelSlot" value="B"><span class="swatch swatch-b"></span>B</label>
           </fieldset>
           <label class="show-empty"><input type="checkbox" id="showEmpty"> Show fields that are not in this file</label>
+          <label><input type="checkbox" id="hideExtensions"> Hide extension data</label>
         </div>
         <div role="tablist" aria-label="Flight details" class="tabs">
           <button type="button" role="tab" id="tabSummary" aria-selected="true" aria-controls="panelSummary">Summary</button>
           <button type="button" role="tab" id="tabDecoded" aria-selected="false" aria-controls="panelDecoded" tabindex="-1">Decoded fields</button>
+          <button type="button" role="tab" id="tabExtensions" aria-selected="false" aria-controls="panelExtensions" tabindex="-1">Extensions &amp; warnings</button>
           <button type="button" role="tab" id="tabComparison" aria-selected="false" aria-controls="panelComparison" tabindex="-1">Comparison</button>
         </div>
         <div role="tabpanel" id="panelSummary" aria-labelledby="tabSummary" class="tab-panel"></div>
         <div role="tabpanel" id="panelDecoded" aria-labelledby="tabDecoded" class="tab-panel" hidden></div>
+        <div role="tabpanel" id="panelExtensions" aria-labelledby="tabExtensions" class="tab-panel" hidden></div>
         <div role="tabpanel" id="panelComparison" aria-labelledby="tabComparison" class="tab-panel" hidden></div>
       </section>
       <div class="legend">
